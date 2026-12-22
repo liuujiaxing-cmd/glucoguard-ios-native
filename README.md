@@ -1,69 +1,40 @@
-# GlucoGuard 糖卫士 (SugarGuard iOS Native)
+# GlucoGuard · 糖卫士
 
-<p align="center">
-  <img src="InformationAndVersion/GlucoGuardIcon.png" alt="GlucoGuard Icon" width="120" />
-</p>
+SwiftUI 血糖记录应用的**源码与设计样例**。可以从一次读数的录入、保存和图表展示开始阅读。
 
-<p align="center">
-  <b>您的 AI 贴身控糖专家 | 智能血糖管理 iOS 客户端</b>
-</p>
+Source and design reference for an iOS glucose journal. This snapshot has no Xcode project, workspace or Swift package. The hosted AI integration is disabled.
 
----
+[录入界面](SugarGuard/SmartLogView.swift) · [趋势图](SugarGuard/GlucoseTrendChart.swift) · [设计截图](DesignAndPattern/GlucoguardScreenShot) · [版本记录](InformationAndVersion/VERSION_HISTORY.md)
 
-## 📖 项目简介 (Introduction)
+## 从哪里开始
 
-**GlucoGuard 糖卫士** 是一款基于 SwiftUI 开发的原生 iOS 应用，致力于利用前沿的 AI 技术帮助糖尿病患者更轻松、更科学地管理血糖。
+| 想了解的功能 | 源码 | 实现边界 |
+| --- | --- | --- |
+| 拍照和语音录入 | [OCRService](SugarGuard/Services/OCRService.swift) · [VoiceManager](SugarGuard/Services/VoiceManager.swift) | OCR 从识别文本中筛选候选值，使用者需要核对读数。 |
+| 本地记录和用药计划 | [DataManager](SugarGuard/Models/DataManager.swift) | 使用 UserDefaults 保存编码后的数据。 |
+| 历史记录和图表 | [历史页](SugarGuard/HistoryView.swift) · [图表详情](SugarGuard/HistoryChartsDetailView.swift) | 适合研究 SwiftUI 的数据展示与交互。 |
+| CSV 与云端同步 | [CloudKit 扩展](SugarGuard/Models/DataManager+CloudKit.swift) | 同步示例只尝试保存一条记录，不能据此恢复整份数据。 |
+| AI 请求 | [AIService](SugarGuard/Services/AIService.swift) | 默认没有密钥，请求会在联网前返回认证错误。 |
 
-本项目秉持 **"科技向善"** 的理念，承诺核心功能完全免费，且数据隐私安全。我们希望通过技术手段，降低慢病管理的门槛，让每一位糖友都能享受到科技带来的便利。
+## 查看源码
 
-## ✨ 核心亮点 (Features)
+```sh
+git clone https://github.com/liuujiaxing-cmd/glucoguard-ios-native.git
+cd glucoguard-ios-native
+```
 
-*   **🤖 AI 智能健康顾问**: 内置 DeepSeek 大模型，根据您的血糖数据、年龄和病史，提供像内分泌专家一样温暖、专业的个性化建议。
-*   **📸 OCR 拍照秒录**: 告别繁琐的手写，对着血糖仪拍张照，AI 自动识别读数并记录，准确率高达 99%。
-*   **🎙️ 语音一键记录**: 专为老年人优化，按住说话即可自动提取血糖数值，动口不动手。
-*   **📊 可视化趋势分析**: 精美的动态折线图与周/月报表，一眼看清血糖波动规律，辅助医生精准调药。
-*   **💊 智能用药提醒**: 自定义药物计划，准时弹窗提醒，不再担心漏服。
-*   **🔒 隐私安全第一**: 采用 "Local-First" 架构，核心健康数据默认仅存储在本地沙盒，您的隐私由您掌控。
+当前快照缺少 Xcode 工程。要在设备上实验，需要另建 iOS target，添加源码和资源，配置签名、权限用途说明和使用到的系统能力。目录中的申报、运营和设计文档描述历史版本，不能作为当前构建和服务可用性的证明。
 
-## 🛠️ 技术栈 (Tech Stack)
+在安装了 Swift 工具链的 macOS 上，可从仓库根目录检查语法。
 
-*   **Language**: Swift 5.0
-*   **UI Framework**: SwiftUI (MVVM Architecture)
-*   **AI Integration**: DeepSeek API (RESTful)
-*   **On-Device ML**: Vision Framework (OCR), Speech Framework (ASR)
-*   **Data Storage**: Codable / JSON Persistence
-*   **Minimum Target**: iOS 16.0+
+```sh
+swiftc -frontend -parse SugarGuard/*.swift SugarGuard/*/*.swift
+```
 
-## 📂 目录结构 (Structure)
+此命令只解析 Swift 文件。类型检查、签名、真机构建和临床验证均不在此检查范围内。
 
-详细的架构说明请参阅 [TECHNICAL_ARCHITECTURE.md](SoftwareApply/TECHNICAL_ARCHITECTURE.md)。
+## 数据与使用范围
 
-## 🚀 快速开始 (Getting Started)
+请用虚构记录演示。请勿把服务密钥写入客户端或提交到仓库。若重新接入外部模型，应先审查传输字段、用户同意和服务端凭据管理。请勿在公开 Issue 上传真实健康记录、账号或截图中的个人信息。
 
-1.  **克隆仓库**
-    ```bash
-    git clone https://github.com/liuujiaxing-cmd/sugarguard-ios-native.git
-    cd sugarguard-ios-native
-    ```
-
-2.  **打开项目**
-    双击 `SugarGuard.xcodeproj` 在 Xcode 中打开。
-
-3.  **配置签名**
-    在 Xcode -> Targets -> Signing & Capabilities 中，选择您的开发者 Team。
-
-4.  **运行**
-    选择模拟器 (推荐 iPhone 15 Pro) 或真机，点击 Run (Cmd + R)。
-
-## 🤝 贡献与支持 (Contribution & Support)
-
-*   **技术支持**: 访问 [GitHub Support Repo](https://github.com/liuujiaxing-cmd/glucoguard-support) 提交 Issue。
-*   **隐私政策**: [Privacy Policy](InformationAndVersion/PRIVACY_POLICY.md)
-*   **版本记录**: [Version History](InformationAndVersion/VERSION_HISTORY.md)
-
-## 📄 许可证 (License)
-
-本项目采用 MIT 许可证。详情请见 [LICENSE](LICENSE) 文件。
-
----
-*Built with ❤️ by Liu Jiaxing*
+本项目用于学习与界面研究，不提供诊疗建议。[反馈代码问题](https://github.com/liuujiaxing-cmd/glucoguard-ios-native/issues)
